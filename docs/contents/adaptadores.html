@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" data-color="orange" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Adaptadores | KumbiaSQL</title>
+	<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
+	<link rel="stylesheet" href="/docs.css?v=nav4">
+	<script src="/docs.js?v=nav2" defer></script>
+</head>
+<body>
+	<nav aria-label="KumbiaSQL">
+		<a href="#aside-reference" data-doc-menu><img src="/menu.svg" alt="" width="24" height="24">Menú</a>
+		<a href="/" data-doc-brand><img src="/kumbiasql.svg?v=3" alt="KumbiaSQL"><i>Active Record para PHP</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentación">
+			<aside id="aside-reference" aria-label="Funciones de KumbiaSQL">
+				<ul>
+<li><a href="/"><span aria-hidden="true">⮞</span> Introducción</a></li>
+<li><a href="/#empieza"><span aria-hidden="true">⮞</span> Empieza en 2 minutos</a></li>
+<li><a href="/contents/connect.html"><span aria-hidden="true">✦</span> connect()</a></li>
+<li><a href="/contents/create.html" aria-expanded="false" aria-controls="family-create"><span aria-hidden="true">⮞</span> Crear</a><ul id="family-create" hidden>
+<li><a href="/contents/add.html"><span aria-hidden="true">✦</span> add()</a></li>
+</ul></li>
+<li><a href="/contents/read.html" aria-expanded="false" aria-controls="family-read"><span aria-hidden="true">⮞</span> Leer</a><ul id="family-read" hidden>
+<li><a href="/contents/row.html"><span aria-hidden="true">✦</span> row()</a></li>
+<li><a href="/contents/where.html"><span aria-hidden="true">✦</span> where()</a></li>
+<li><a href="/contents/orderBy.html"><span aria-hidden="true">✦</span> orderBy()</a></li>
+<li><a href="/contents/limit.html"><span aria-hidden="true">✦</span> limit()</a></li>
+<li><a href="/contents/all.html"><span aria-hidden="true">✦</span> all()</a></li>
+<li><a href="/contents/toArray.html"><span aria-hidden="true">✦</span> toArray()</a></li>
+<li><a href="/contents/count.html"><span aria-hidden="true">✦</span> count()</a></li>
+<li><a href="/contents/col.html"><span aria-hidden="true">✦</span> col()</a></li>
+</ul></li>
+<li><a href="/contents/update.html" aria-expanded="false" aria-controls="family-update"><span aria-hidden="true">⮞</span> Actualizar</a><ul id="family-update" hidden>
+<li><a href="/contents/upd.html"><span aria-hidden="true">✦</span> upd()</a></li>
+</ul></li>
+<li><a href="/contents/delete.html" aria-expanded="false" aria-controls="family-delete"><span aria-hidden="true">⮞</span> Borrar</a><ul id="family-delete" hidden>
+<li><a href="/contents/del.html"><span aria-hidden="true">✦</span> del()</a></li>
+</ul></li>
+<li><a href="/contents/esquema.html" aria-expanded="false" aria-controls="family-esquema"><span aria-hidden="true">⮞</span> Tablas y campos</a><ul id="family-esquema" hidden>
+<li><a href="/contents/addTable.html"><span aria-hidden="true">✦</span> addTable()</a></li>
+<li><a href="/contents/table.html"><span aria-hidden="true">✦</span> table()</a></li>
+<li><a href="/contents/tables.html"><span aria-hidden="true">✦</span> tables()</a></li>
+<li><a href="/contents/renTable.html"><span aria-hidden="true">✦</span> renTable()</a></li>
+<li><a href="/contents/delTable.html"><span aria-hidden="true">✦</span> delTable()</a></li>
+<li><a href="/contents/cols.html"><span aria-hidden="true">✦</span> cols()</a></li>
+<li><a href="/contents/addCol.html"><span aria-hidden="true">✦</span> addCol()</a></li>
+<li><a href="/contents/delCol.html"><span aria-hidden="true">✦</span> delCol()</a></li>
+<li><a href="/contents/renCol.html"><span aria-hidden="true">✦</span> renCol()</a></li>
+<li><a href="/contents/modCol.html"><span aria-hidden="true">✦</span> modCol()</a></li>
+<li><a href="/contents/indexes.html"><span aria-hidden="true">✦</span> indexes()</a></li>
+<li><a href="/contents/addIndex.html"><span aria-hidden="true">✦</span> addIndex()</a></li>
+<li><a href="/contents/delIndex.html"><span aria-hidden="true">✦</span> delIndex()</a></li>
+<li><a href="/contents/admin.html"><span aria-hidden="true">✦</span> admin()</a></li>
+</ul></li>
+<li><a href="/contents/bases.html" aria-expanded="false" aria-controls="family-bases"><span aria-hidden="true">⮞</span> Bases de datos</a><ul id="family-bases" hidden>
+<li><a href="/contents/dbs.html"><span aria-hidden="true">✦</span> dbs()</a></li>
+<li><a href="/contents/addDb.html"><span aria-hidden="true">✦</span> addDb()</a></li>
+<li><a href="/contents/altDb.html"><span aria-hidden="true">✦</span> altDb()</a></li>
+<li><a href="/contents/delDb.html"><span aria-hidden="true">✦</span> delDb()</a></li>
+</ul></li>
+<li><a href="/contents/adaptadores.html" aria-current="page"><span aria-hidden="true">⮞</span> Adaptadores</a></li>
+				</ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Cerrar menú"></a>
+			<section>
+<h1 id="adaptadores"><span aria-hidden="true">👉</span> Adaptadores</h1>
+<p>KumbiaSQL incluye un adaptador, <code>PdoAdapter</code>, con dos controladores PDO:</p>
+<h2>SQLite</h2>
+<p>Usa <strong>pdo_sqlite</strong>. Admite bases en archivo y en memoria. Filas, tablas, campos e índices probados con SQLite 3.39.2. Para borrar columnas se requiere SQLite 3.35 o posterior.</p>
+<h2>MariaDB / MySQL</h2>
+<p>Ambos usan <strong>pdo_mysql</strong> y una conexión PDO con prefijo <strong>mysql:</strong>. Filas, tablas, campos, índices y bases probados con MariaDB 10.4.32 en una instancia aislada. MySQL usa el mismo adaptador, pero está pendiente de verificación de extremo a extremo.</p>
+<h2 id="lo-siguiente">Lo siguiente</h2>
+<p><strong>PostgreSQL</strong> será el próximo motor compatible. Aún no está disponible.</p>
+<p>Para añadir otros motores, implementa la interfaz <code>Adapter</code>.</p>
+<p>Los valores van enlazados como parámetros. El adaptador valida y delimita los nombres de tabla y columna.</p>
+<p>Consulta las diferencias en <a href="/contents/esquema.html">Tablas y campos</a> y <a href="/contents/bases.html">Bases de datos</a>.</p>
+			</section>
+		</section>
+	</main>
+</body>
+</html>

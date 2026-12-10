@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" data-color="orange" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tablas y campos | KumbiaSQL</title>
+	<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
+	<link rel="stylesheet" href="/docs.css?v=nav4">
+	<script src="/docs.js?v=nav2" defer></script>
+</head>
+<body>
+	<nav aria-label="KumbiaSQL">
+		<a href="#aside-reference" data-doc-menu><img src="/menu.svg" alt="" width="24" height="24">Menú</a>
+		<a href="/" data-doc-brand><img src="/kumbiasql.svg?v=3" alt="KumbiaSQL"><i>Active Record para PHP</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentación">
+			<aside id="aside-reference" aria-label="Funciones de KumbiaSQL">
+				<ul>
+<li><a href="/"><span aria-hidden="true">⮞</span> Introducción</a></li>
+<li><a href="/#empieza"><span aria-hidden="true">⮞</span> Empieza en 2 minutos</a></li>
+<li><a href="/contents/connect.html"><span aria-hidden="true">✦</span> connect()</a></li>
+<li><a href="/contents/create.html" aria-expanded="false" aria-controls="family-create"><span aria-hidden="true">⮞</span> Crear</a><ul id="family-create" hidden>
+<li><a href="/contents/add.html"><span aria-hidden="true">✦</span> add()</a></li>
+</ul></li>
+<li><a href="/contents/read.html" aria-expanded="false" aria-controls="family-read"><span aria-hidden="true">⮞</span> Leer</a><ul id="family-read" hidden>
+<li><a href="/contents/row.html"><span aria-hidden="true">✦</span> row()</a></li>
+<li><a href="/contents/where.html"><span aria-hidden="true">✦</span> where()</a></li>
+<li><a href="/contents/orderBy.html"><span aria-hidden="true">✦</span> orderBy()</a></li>
+<li><a href="/contents/limit.html"><span aria-hidden="true">✦</span> limit()</a></li>
+<li><a href="/contents/all.html"><span aria-hidden="true">✦</span> all()</a></li>
+<li><a href="/contents/toArray.html"><span aria-hidden="true">✦</span> toArray()</a></li>
+<li><a href="/contents/count.html"><span aria-hidden="true">✦</span> count()</a></li>
+<li><a href="/contents/col.html"><span aria-hidden="true">✦</span> col()</a></li>
+</ul></li>
+<li><a href="/contents/update.html" aria-expanded="false" aria-controls="family-update"><span aria-hidden="true">⮞</span> Actualizar</a><ul id="family-update" hidden>
+<li><a href="/contents/upd.html"><span aria-hidden="true">✦</span> upd()</a></li>
+</ul></li>
+<li><a href="/contents/delete.html" aria-expanded="false" aria-controls="family-delete"><span aria-hidden="true">⮞</span> Borrar</a><ul id="family-delete" hidden>
+<li><a href="/contents/del.html"><span aria-hidden="true">✦</span> del()</a></li>
+</ul></li>
+<li><a href="/contents/esquema.html" aria-expanded="true" aria-controls="family-esquema" aria-current="page"><span aria-hidden="true">⮞</span> Tablas y campos</a><ul id="family-esquema">
+<li><a href="/contents/addTable.html"><span aria-hidden="true">✦</span> addTable()</a></li>
+<li><a href="/contents/table.html"><span aria-hidden="true">✦</span> table()</a></li>
+<li><a href="/contents/tables.html"><span aria-hidden="true">✦</span> tables()</a></li>
+<li><a href="/contents/renTable.html"><span aria-hidden="true">✦</span> renTable()</a></li>
+<li><a href="/contents/delTable.html"><span aria-hidden="true">✦</span> delTable()</a></li>
+<li><a href="/contents/cols.html"><span aria-hidden="true">✦</span> cols()</a></li>
+<li><a href="/contents/addCol.html"><span aria-hidden="true">✦</span> addCol()</a></li>
+<li><a href="/contents/delCol.html"><span aria-hidden="true">✦</span> delCol()</a></li>
+<li><a href="/contents/renCol.html"><span aria-hidden="true">✦</span> renCol()</a></li>
+<li><a href="/contents/modCol.html"><span aria-hidden="true">✦</span> modCol()</a></li>
+<li><a href="/contents/indexes.html"><span aria-hidden="true">✦</span> indexes()</a></li>
+<li><a href="/contents/addIndex.html"><span aria-hidden="true">✦</span> addIndex()</a></li>
+<li><a href="/contents/delIndex.html"><span aria-hidden="true">✦</span> delIndex()</a></li>
+<li><a href="/contents/admin.html"><span aria-hidden="true">✦</span> admin()</a></li>
+</ul></li>
+<li><a href="/contents/bases.html" aria-expanded="false" aria-controls="family-bases"><span aria-hidden="true">⮞</span> Bases de datos</a><ul id="family-bases" hidden>
+<li><a href="/contents/dbs.html"><span aria-hidden="true">✦</span> dbs()</a></li>
+<li><a href="/contents/addDb.html"><span aria-hidden="true">✦</span> addDb()</a></li>
+<li><a href="/contents/altDb.html"><span aria-hidden="true">✦</span> altDb()</a></li>
+<li><a href="/contents/delDb.html"><span aria-hidden="true">✦</span> delDb()</a></li>
+</ul></li>
+<li><a href="/contents/adaptadores.html"><span aria-hidden="true">⮞</span> Adaptadores</a></li>
+				</ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Cerrar menú"></a>
+			<section>
+<h1><span aria-hidden="true">👉</span> Tablas y campos</h1>
+<p><code>Schema</code> administra la estructura de la conexión que tú le pasas. <code>Record</code> sigue ocupándose solo de las filas. El ejemplo usa SQLite en memoria y puedes ejecutarlo con <code>php docs/example-schema.php</code>.</p>
+<h2>Tablas</h2>
+<p><code id="api-addTable"><a href="/contents/addTable.html">addTable</a></code> recibe el nombre, los campos y, si quieres, una clave primaria. Después, <code id="api-table"><a href="/contents/table.html">table()</a></code> elige la tabla una vez para el resto de las operaciones. <code id="api-tables"><a href="/contents/tables.html">tables</a></code> lista tablas; <code id="api-renTable"><a href="/contents/renTable.html">renTable</a></code> renombra y <code id="api-delTable"><a href="/contents/delTable.html">delTable</a></code> borra con sus datos.</p>
+<code data-language="php"><span data-token="name">$schema</span> = <span data-token="keyword">new</span> <span data-token="name">Schema</span>(<span data-token="keyword">new</span> <span data-token="name">PdoAdapter</span>(<span data-token="keyword">new</span> <span data-token="name">PDO</span>(<span data-token="string">'sqlite::memory:'</span>)));
+<span data-token="name">$schema</span>-&gt;<span data-token="name">addTable</span>(<span data-token="string">'partidas'</span>, [<span data-token="string">'id'</span> =&gt; <span data-token="string">'integer'</span>, <span data-token="string">'nombre'</span> =&gt; <span data-token="string">'text'</span>], <span data-token="string">'id'</span>);
+<span data-token="name">print_r</span>(<span data-token="name">$schema</span>-&gt;<span data-token="name">tables</span>());
+<span data-token="name">$mesas</span> = <span data-token="name">$schema</span>-&gt;<span data-token="name">table</span>(<span data-token="string">'partidas'</span>)-&gt;<span data-token="name">renTable</span>(<span data-token="string">'mesas'</span>);
+</code>
+<h2>Campos</h2>
+<p><code id="api-cols"><a href="/contents/cols.html">cols</a></code> devuelve la descripción de los campos. Aceptamos <code>integer</code>, <code>string</code>, <code>text</code>, <code>float</code>, <code>boolean</code> y <code>blob</code>; la definición puede indicar longitud, si acepta nulos, valor por defecto, cotejamiento o una condición <code>CHECK</code> de comparación simple. El motor puede rechazar combinaciones que no admite.</p>
+<p><code id="api-addCol"><a href="/contents/addCol.html">addCol()</a></code> añade un campo a la tabla; <code id="api-delCol"><a href="/contents/delCol.html">delCol()</a></code> lo elimina junto con sus datos.</p>
+<code data-language="php"><span data-token="name">$mesas</span>-&gt;<span data-token="name">addCol</span>(<span data-token="string">'plazas'</span>, [
+	<span data-token="string">'type'</span> =&gt; <span data-token="string">'integer'</span>, <span data-token="string">'nullable'</span> =&gt; <span data-token="keyword">false</span>, <span data-token="string">'default'</span> =&gt; 4, <span data-token="string">'check'</span> =&gt; [<span data-token="string">'&gt;='</span>, 1],
+]);
+<span data-token="name">$mesas</span>-&gt;<span data-token="name">renCol</span>(<span data-token="string">'plazas'</span>, <span data-token="string">'aforo'</span>);
+<span data-token="name">print_r</span>(<span data-token="name">$mesas</span>-&gt;<span data-token="name">cols</span>());
+</code>
+<p>Para renombrar con SQLite o con un servidor que acepte <code>RENAME COLUMN</code>, usa <code id="api-renCol"><a href="/contents/renCol.html">renCol</a></code>. En MariaDB 10.4 puedes usar <code id="api-modCol"><a href="/contents/modCol.html">modCol</a></code>, pasando la definición completa. SQLite no emula cambios de tipo reconstruyendo tablas.</p>
+<h2>Índices</h2>
+<p><code id="api-indexes"><a href="/contents/indexes.html">indexes</a></code> lista los índices; <code id="api-addIndex"><a href="/contents/addIndex.html">addIndex</a></code> y <code id="api-delIndex"><a href="/contents/delIndex.html">delIndex</a></code> los modifican. El argumento <code>unique</code> de <code>addIndex</code> indica si es único. Si no proporcionas un nombre, <code>addIndex</code> lo genera y lo devuelve para que puedas reutilizarlo.</p>
+<code data-language="php"><span data-token="name">$indice</span> = <span data-token="name">$mesas</span>-&gt;<span data-token="name">addIndex</span>([<span data-token="string">'nombre'</span>], <span data-token="name">unique</span>: <span data-token="keyword">true</span>);
+<span data-token="name">print_r</span>(<span data-token="name">$mesas</span>-&gt;<span data-token="name">indexes</span>());
+<span data-token="name">$mesas</span>-&gt;<span data-token="name">delIndex</span>(<span data-token="name">$indice</span>);
+</code>
+<p>Si ya existe el modelo, puedes usar <code>Partidas::addIndex(['idu'], unique: true)</code>. Configura primero <code id="api-admin"><a href="/contents/admin.html">Partidas::admin($schema)</a></code> solo en la migración. No hay acceso alternativo a través de la conexión normal.</p>
+<h2>Eliminar</h2>
+<p>Haz copia de seguridad antes de borrar estructura. Las operaciones de esquema deben ejecutarse con credenciales de administración, no con las de la aplicación.</p>
+<code data-language="php"><span data-token="name">$mesas</span>-&gt;<span data-token="name">delCol</span>(<span data-token="string">'aforo'</span>);
+<span data-token="name">$mesas</span>-&gt;<span data-token="name">delTable</span>();
+</code>
+			</section>
+		</section>
+	</main>
+</body>
+</html>

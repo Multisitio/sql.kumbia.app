@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://sql.kumbia.app/sitemap.xml

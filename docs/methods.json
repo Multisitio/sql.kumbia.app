@@ -1,0 +1,419 @@
+{
+  "connect": {
+    "description": "Asocia un adaptador a un modelo.",
+    "params": {
+      "db": "Adaptador de la aplicación; null quita la asociación del modelo."
+    },
+    "returns": "No devuelve valor. Los otros modelos conservan su conexión.",
+    "notes": "Una consulta posterior sin conexión lanza LogicException.",
+    "example": "Partida::connect(new PdoAdapter($pdo));",
+    "see": [
+      "row",
+      "admin"
+    ]
+  },
+  "add": {
+    "description": "Inserta una fila y vuelve a leerla.",
+    "params": {
+      "data": "Mapa no vacío de columnas y valores. Si aportas la clave primaria, debe ser un entero o una cadena."
+    },
+    "returns": "El objeto del modelo, con la clave y los valores que haya aplicado la base.",
+    "notes": "Lanza InvalidArgumentException si faltan datos o la clave no es válida; PDOException si la base rechaza la inserción.",
+    "example": "$partida = Partida::add(['nombre' => 'Refugio']);",
+    "see": [
+      "row",
+      "upd"
+    ]
+  },
+  "row": {
+    "description": "Lee una sola fila.",
+    "params": {
+      "value": "Valor que se busca; sin argumentos, lee la primera fila.",
+      "column": "Columna explícita; si se omite al buscar un valor, usa la clave primaria del modelo."
+    },
+    "returns": "Un objeto del modelo o null si no hay coincidencias. Respeta el orden y desplazamiento de la consulta; por defecto, ordena por clave primaria ascendente.",
+    "notes": "Una columna no válida puede ser rechazada por el adaptador o por el motor. Para buscar null, indica también la columna.",
+    "example": "$porId = Partida::row(1);\n$porNombre = Partida::row('Afueras', 'nombre');",
+    "see": [
+      "col",
+      "where",
+      "all"
+    ]
+  },
+  "where": {
+    "description": "Añade un filtro de igualdad sin ejecutar la consulta.",
+    "params": {
+      "column": "Nombre de la columna.",
+      "value": "Valor que se compara; null se traduce a IS NULL."
+    },
+    "returns": "Una consulta nueva. Los filtros encadenados se combinan con AND.",
+    "notes": "Un identificador inválido se rechaza al crear el filtro. Los valores se enlazan al ejecutar la consulta.",
+    "example": "$abiertas = Partida::where('estado', 'abierta')->all();",
+    "see": [
+      "row",
+      "all",
+      "count"
+    ]
+  },
+  "orderBy": {
+    "description": "Añade una columna al orden de la consulta.",
+    "params": {
+      "column": "Columna por la que se ordena.",
+      "direction": "ASC por defecto o DESC; no distingue mayúsculas."
+    },
+    "returns": "Una consulta nueva. Las llamadas sucesivas añaden criterios en ese mismo orden.",
+    "notes": "Lanza InvalidArgumentException si la dirección no es ASC ni DESC.",
+    "example": "$ordenadas = Partida::where('estado', 'abierta')->orderBy('nombre')->orderBy('id')->all();",
+    "see": [
+      "where",
+      "limit",
+      "all"
+    ]
+  },
+  "limit": {
+    "description": "Limita los resultados y permite paginar.",
+    "params": {
+      "count": "Máximo de filas; como mínimo 1.",
+      "offset": "Filas previas que se saltan; por defecto, 0."
+    },
+    "returns": "Una consulta nueva con ese límite y desplazamiento. No modifica count().",
+    "notes": "Lanza InvalidArgumentException con un máximo menor que 1 o un desplazamiento negativo.",
+    "example": "$pagina = Partida::where('estado', 'abierta')->orderBy('id')->limit(20, 20)->all();",
+    "see": [
+      "all",
+      "count",
+      "orderBy"
+    ]
+  },
+  "all": {
+    "description": "Devuelve las filas de un modelo o una consulta.",
+    "params": {},
+    "returns": "Un array de objetos del modelo. Si no encuentra filas, devuelve un array vacío. Respeta filtros, orden y paginación.",
+    "notes": "Las consultas sin conexión del modelo fallan. Para listas grandes, pagina en vez de cargar todo.",
+    "example": "$todas = Partida::all();\n$abiertas = Partida::where('estado', 'abierta')->all();",
+    "see": [
+      "limit",
+      "row",
+      "count"
+    ]
+  },
+  "toArray": {
+    "description": "Entrega los valores que ya contiene el registro.",
+    "params": {},
+    "returns": "Un array asociativo de nombres de columna y valores. No vuelve a consultar la base.",
+    "notes": "El array representa la última carga de la instancia, no los cambios de otras conexiones.",
+    "example": "$datos = Partida::row(1)->toArray();\necho $datos['nombre']; // Afueras",
+    "see": [
+      "col",
+      "row"
+    ]
+  },
+  "count": {
+    "description": "Cuenta las filas que cumplen un filtro.",
+    "params": {},
+    "returns": "Un entero. Ignora el orden, el límite y el desplazamiento; devuelve 0 si no hay coincidencias.",
+    "notes": "Un error del motor se comunica como PDOException con PdoAdapter.",
+    "example": "$total = Partida::where('estado', 'abierta')->count();",
+    "see": [
+      "where",
+      "all",
+      "limit"
+    ]
+  },
+  "col": {
+    "description": "Lee un único campo, desde el registro o directamente desde la base.",
+    "params": {
+      "column": "Nombre del campo."
+    },
+    "returns": "En un registro, el valor en memoria. En una consulta, el valor proyectado de la primera fila; null si no hay fila o el campo es nulo.",
+    "notes": "En un registro, una columna desconocida produce InvalidArgumentException. Si necesitas distinguir un campo nulo de una fila inexistente, usa row().",
+    "example": "$enMemoria = Partida::row(1)->col('nombre');\n$desdeSql = Partida::where('id', 1)->col('nombre');",
+    "see": [
+      "row",
+      "toArray"
+    ]
+  },
+  "upd": {
+    "description": "Actualiza la fila del objeto y refresca sus datos.",
+    "params": {
+      "changes": "Mapa de columnas y valores. Un mapa vacío no escribe."
+    },
+    "returns": "No devuelve valor. La instancia se actualiza con lo leído de la base.",
+    "notes": "Lanza InvalidArgumentException si incluyes la clave primaria, o LogicException si el registro ya se borró o no se puede recargar.",
+    "example": "$partida = Partida::row(1);\n$partida->upd(['estado' => 'cerrada']);\necho $partida->col('estado'); // cerrada",
+    "see": [
+      "add",
+      "del",
+      "col"
+    ]
+  },
+  "del": {
+    "description": "Borra físicamente la fila representada por el objeto.",
+    "params": {},
+    "returns": "true si borró la fila; false si ya no estaba en la base. Tras ejecutar el borrado, la instancia ya no se puede escribir.",
+    "notes": "Volver a borrar o actualizar esta instancia produce LogicException. Las restricciones del motor pueden impedir el borrado.",
+    "example": "$borrada = Partida::row(1)->del();\nvar_export($borrada); // true",
+    "see": [
+      "row",
+      "upd"
+    ]
+  },
+  "addTable": {
+    "description": "Crea una tabla en la conexión de esquema.",
+    "params": {
+      "table": "Nombre de la tabla.",
+      "columns": "Mapa de campos a tipo o definición; no puede estar vacío.",
+      "primaryKey": "Nombre de la clave primaria, opcional; debe aparecer en columns."
+    },
+    "returns": "No devuelve valor. Definir la clave no añade explícitamente AUTO_INCREMENT en MariaDB/MySQL.",
+    "notes": "Una clave no incluida o una definición inválida provocan InvalidArgumentException; si la tabla existe, el motor rechaza la operación.",
+    "example": "$schema->addTable('mesas', ['id' => 'integer', 'nombre' => 'text'], 'id');",
+    "see": [
+      "table",
+      "addCol",
+      "tables"
+    ]
+  },
+  "table": {
+    "description": "Selecciona la tabla para encadenar operaciones de estructura.",
+    "params": {
+      "name": "Nombre de tabla válido en el adaptador."
+    },
+    "returns": "Una instancia TableSchema; no ejecuta SQL ni comprueba que la tabla exista.",
+    "notes": "Se rechaza un identificador inválido al seleccionar la tabla.",
+    "example": "$tabla = $schema->table('partidas');\n$campos = $tabla->cols();",
+    "see": [
+      "tables",
+      "cols"
+    ]
+  },
+  "tables": {
+    "description": "Lista las tablas de la base activa.",
+    "params": {},
+    "returns": "Un array de nombres ordenados. SQLite usa main y omite sus tablas internas; MariaDB/MySQL consulta la base seleccionada y omite vistas.",
+    "notes": "La operación necesita una conexión de esquema; aplican las restricciones de visibilidad del motor.",
+    "example": "$nombres = $schema->tables(); // ['partidas']",
+    "see": [
+      "table",
+      "dbs"
+    ]
+  },
+  "renTable": {
+    "description": "Cambia el nombre de una tabla sin eliminar sus filas.",
+    "params": {
+      "table": "Nombre actual si llamas a Schema.",
+      "to": "Nuevo nombre."
+    },
+    "returns": "Schema no devuelve valor. TableSchema devuelve un nuevo objeto apuntando al nombre nuevo: conserva ese objeto para seguir trabajando.",
+    "notes": "Si el nombre de destino existe o hay otra restricción, el motor rechaza el cambio.",
+    "example": "$mesas = $schema->table('partidas')->renTable('mesas');",
+    "see": [
+      "table",
+      "delTable"
+    ]
+  },
+  "delTable": {
+    "description": "Elimina definitivamente una tabla y sus datos.",
+    "params": {
+      "table": "Nombre de tabla en Schema. Si ya la seleccionaste, no hay argumentos."
+    },
+    "returns": "No devuelve valor.",
+    "notes": "La tabla inexistente o una dependencia pueden producir PDOException. Haz copia antes de ejecutar en una base real.",
+    "example": "$schema->table('partidas')->delTable();",
+    "see": [
+      "del",
+      "delCol",
+      "addTable"
+    ]
+  },
+  "cols": {
+    "description": "Inspecciona la definición de los campos de una tabla.",
+    "params": {
+      "table": "Nombre en Schema. Si ya seleccionaste la tabla, no hay argumentos."
+    },
+    "returns": "Un array de campos en orden de definición. Incluye name, type, nullable, default_sql y primary_key; los metadatos reflejan el motor.",
+    "notes": "En SQLite se consulta main y en MariaDB/MySQL, la base activa; no interpreta default_sql como un valor PHP.",
+    "example": "$campos = $schema->table('partidas')->cols();\necho $campos[0]['name']; // id",
+    "see": [
+      "tables",
+      "addCol",
+      "indexes"
+    ]
+  },
+  "addCol": {
+    "description": "Añade un campo a una tabla existente.",
+    "params": {
+      "table": "Nombre en Schema; omítelo en TableSchema.",
+      "name": "Nombre del campo.",
+      "definition": "Tipo corto o array de opciones: type, nullable, default, length, check o collation."
+    },
+    "returns": "No devuelve valor. Tipos admitidos: integer, string, text, float, boolean y blob. length se aplica solo a string.",
+    "notes": "Opciones o tipos desconocidos se rechazan. El motor puede rechazar un campo obligatorio sin valor por defecto si ya hay filas.",
+    "example": "$schema->table('partidas')->addCol('plazas', ['type' => 'integer', 'nullable' => false, 'default' => 4]);",
+    "see": [
+      "cols",
+      "modCol",
+      "delCol"
+    ]
+  },
+  "delCol": {
+    "description": "Elimina un campo y sus valores.",
+    "params": {
+      "table": "Nombre en Schema; omítelo en TableSchema.",
+      "name": "Columna que se elimina."
+    },
+    "returns": "No devuelve valor.",
+    "notes": "SQLite requiere 3.35 o posterior. El motor puede rechazar el borrado de una columna usada por índices o restricciones.",
+    "example": "$schema->table('partidas')->delCol('estado');",
+    "see": [
+      "cols",
+      "addCol",
+      "delTable"
+    ]
+  },
+  "renCol": {
+    "description": "Renombra una columna sin redefinir su tipo.",
+    "params": {
+      "table": "Nombre en Schema; omítelo en TableSchema.",
+      "name": "Nombre actual.",
+      "to": "Nombre nuevo."
+    },
+    "returns": "No devuelve valor.",
+    "notes": "Necesita RENAME COLUMN en el motor. En MariaDB 10.4 usa modCol con la definición completa.",
+    "example": "$schema->table('partidas')->renCol('estado', 'situacion');",
+    "see": [
+      "modCol",
+      "cols"
+    ]
+  },
+  "modCol": {
+    "description": "Reemplaza la definición de una columna y permite renombrarla.",
+    "params": {
+      "table": "Nombre en Schema; omítelo en TableSchema.",
+      "name": "Nombre actual.",
+      "to": "Nuevo nombre; repite el actual si no quieres renombrar.",
+      "definition": "Definición completa del campo, incluidas las opciones que quieras conservar."
+    },
+    "returns": "No devuelve valor. Solo para MariaDB/MySQL.",
+    "notes": "En SQLite lanza LogicException. El motor puede rechazar una conversión incompatible con los datos existentes.",
+    "example": "$schema->table('partidas')->modCol('estado', 'situacion', ['type' => 'string', 'length' => 20, 'nullable' => false, 'default' => 'abierta']);",
+    "see": [
+      "renCol",
+      "addCol",
+      "cols"
+    ]
+  },
+  "indexes": {
+    "description": "Lista los índices de una tabla.",
+    "params": {
+      "table": "Nombre en Schema; sin argumentos en TableSchema o en el modelo configurado con admin()."
+    },
+    "returns": "Un array ordenado por nombre con name e is_unique por índice. El motor puede incluir índices que crea para restricciones.",
+    "notes": "La llamada desde un modelo sin Schema administrativo lanza LogicException.",
+    "example": "$indices = $schema->table('partidas')->indexes();",
+    "see": [
+      "addIndex",
+      "delIndex",
+      "admin"
+    ]
+  },
+  "addIndex": {
+    "description": "Crea un índice normal o único.",
+    "params": {
+      "table": "Nombre de tabla en Schema.",
+      "name": "Nombre obligatorio en Schema; opcional en TableSchema y en el modelo.",
+      "columns": "Lista ordenada de columnas, no vacía.",
+      "unique": "true exige unicidad; false es el valor por defecto."
+    },
+    "returns": "Schema no devuelve valor. TableSchema y el modelo devuelven el nombre, ya sea explícito o generado.",
+    "notes": "Una lista vacía se rechaza; un índice único puede fallar si ya hay valores duplicados. El modelo requiere admin().",
+    "example": "$indice = $schema->table('partidas')->addIndex(['nombre'], unique: true);\nPartida::admin($schema);\n$otro = Partida::addIndex(['estado']);",
+    "see": [
+      "indexes",
+      "delIndex",
+      "admin"
+    ]
+  },
+  "delIndex": {
+    "description": "Retira un índice sin borrar las filas de la tabla.",
+    "params": {
+      "table": "Tabla en Schema; omítela en TableSchema o el modelo.",
+      "name": "Nombre del índice."
+    },
+    "returns": "No devuelve valor. Borrar un índice único retira la restricción que aportaba ese índice.",
+    "notes": "SQLite verifica que el índice pertenezca a la tabla y lanza InvalidArgumentException si no lo encuentra; el motor puede rechazar índices ligados a restricciones.",
+    "example": "$tabla = $schema->table('partidas');\n$indice = $tabla->addIndex(['nombre']);\n$tabla->delIndex($indice);",
+    "see": [
+      "addIndex",
+      "indexes"
+    ]
+  },
+  "admin": {
+    "description": "Asocia un esquema administrativo a un modelo.",
+    "params": {
+      "schema": "Objeto Schema, o null para quitar esa asociación."
+    },
+    "returns": "No devuelve valor. No cambia la conexión normal ni habilita a otros modelos.",
+    "notes": "Las operaciones estáticas de índices sin esta asociación lanzan LogicException. Configúralo en migraciones, no en peticiones públicas.",
+    "example": "Partida::admin($schema);\n$indices = Partida::indexes();\nPartida::admin(null);",
+    "see": [
+      "connect",
+      "indexes",
+      "addIndex"
+    ]
+  },
+  "dbs": {
+    "description": "Lista las bases o esquemas visibles en la conexión.",
+    "params": {},
+    "returns": "Un array de nombres. SQLite enumera main y los esquemas adjuntos; MariaDB/MySQL enumera los visibles según los permisos.",
+    "notes": "Una conexión sin permisos puede ver una lista parcial; no presupongas que contiene todas las bases del servidor.",
+    "example": "$bases = $schema->dbs();",
+    "see": [
+      "tables",
+      "addDb"
+    ]
+  },
+  "addDb": {
+    "description": "Crea una base de datos MariaDB/MySQL con utf8mb4.",
+    "params": {
+      "name": "Nombre de la base de pruebas que quieres crear."
+    },
+    "returns": "No devuelve valor. No cambia la base activa de la conexión.",
+    "notes": "En SQLite lanza LogicException. Requiere permisos de creación; si la base ya existe, el motor rechaza la operación.",
+    "example": "$schema->addDb('kumbia_ejemplo');",
+    "see": [
+      "dbs",
+      "altDb",
+      "delDb"
+    ]
+  },
+  "altDb": {
+    "description": "Cambia el cotejamiento predeterminado de una base MariaDB/MySQL.",
+    "params": {
+      "name": "Base que quieres modificar.",
+      "collation": "utf8mb4_unicode_ci, utf8mb4_general_ci o utf8mb4_bin."
+    },
+    "returns": "No devuelve valor. Afecta a los objetos nuevos que hereden el valor por defecto; no modifica tablas existentes.",
+    "notes": "SQLite no admite esta operación. Un cotejamiento fuera de la lista se rechaza con InvalidArgumentException.",
+    "example": "$schema->altDb('kumbia_ejemplo', 'utf8mb4_bin');",
+    "see": [
+      "addDb",
+      "dbs",
+      "modCol"
+    ]
+  },
+  "delDb": {
+    "description": "Elimina definitivamente una base MariaDB/MySQL y su contenido.",
+    "params": {
+      "name": "Nombre de la base de pruebas creada para el ejemplo."
+    },
+    "returns": "No devuelve valor.",
+    "notes": "SQLite no admite esta operación y las bases de sistema están bloqueadas. El motor exige permisos. Haz copia antes de ejecutarla sobre datos reales.",
+    "example": "$schema->delDb('kumbia_ejemplo');",
+    "see": [
+      "addDb",
+      "delTable",
+      "dbs"
+    ]
+  }
+}

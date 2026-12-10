@@ -1,0 +1,9 @@
+{
+	"name": "kumbia/sql",
+	"description": "Active Record for PHP with interchangeable database adapters",
+	"type": "library",
+	"license": "WTFPL",
+	"require": {"php": ">=8.1"},
+	"autoload": {"psr-4": {"KumbiaSQL\\": "src/"}},
+	"scripts": {"test": ["php tests/record.php", "php tests/schema.php"]}
+}
