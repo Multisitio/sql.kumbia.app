@@ -68,3 +68,22 @@ code[data-language] [data-token="name"] { color: #9ddeff; }
 	[data-doc-layout] h1 { font-size: clamp(24px, 8vw, 32px); }
 	[data-doc-layout] h2 { font-size: clamp(20px, 6.5vw, 28px); }
 }
+
+/* Documentation corner link, outside the navigation. */
+[data-doc-github] {
+	display: block;
+	position: absolute;
+	inset: 0 0 auto auto;
+	z-index: 4;
+	inline-size: 88px;
+	block-size: 88px;
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
+	color: var(--on-background, CanvasText);
+}
+[data-doc-github]:visited {color: var(--on-background, CanvasText);}
+[data-doc-github] svg {display: block; inline-size: 100%; block-size: 100%;}
+[data-doc-github] text {fill: var(--background, Canvas); font: 600 14px system-ui, sans-serif;}
+[data-doc-github]:hover text, [data-doc-github]:focus-visible text {text-decoration: underline;}
+@media (max-width: 600px) {
+	[data-doc-github] {inline-size: 72px; block-size: 72px;}
+}
