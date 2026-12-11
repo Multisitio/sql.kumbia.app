@@ -76,7 +76,7 @@
 <p>Ambos usan <strong>pdo_mysql</strong> y una conexión PDO con prefijo <strong>mysql:</strong>. Filas, tablas, campos, índices y bases probados con MariaDB 10.4.32 en una instancia aislada. MySQL usa el mismo adaptador, pero está pendiente de verificación de extremo a extremo.</p>
 <h2 id="lo-siguiente">Lo siguiente</h2>
 <p><strong>PostgreSQL</strong> será el próximo motor compatible. Aún no está disponible.</p>
-<p>Para añadir otros motores, implementa la interfaz <code>Adapter</code>.</p>
+<p>Para usar otros motores con <code>Record</code> y <code>Query</code>, implementa <code>Adapter</code>. Esta interfaz no cubre operaciones de esquema: <code>Schema</code> y <code>TableSchema</code> usan el adaptador PDO incluido.</p>
 <p>Los valores van enlazados como parámetros. El adaptador valida y delimita los nombres de tabla y columna.</p>
 <p>Consulta las diferencias en <a href="/contents/esquema.html">Tablas y campos</a> y <a href="/contents/bases.html">Bases de datos</a>.</p>
 			</section>

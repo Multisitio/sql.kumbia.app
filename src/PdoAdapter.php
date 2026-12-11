@@ -57,6 +57,36 @@ final class PdoAdapter implements Adapter
 		return $sql . ' LIMIT ' . $count . ' OFFSET ' . $offset;
 	}
 
+	/** @internal Completes an insert and its reload as one unit on transactional storage. */
+	public function insertAndReload(\Closure $insert): Record
+	{
+		$savepoint = $this->pdo->inTransaction() ? 'ksql_' . bin2hex(random_bytes(8)) : null;
+		if ($savepoint === null) {
+			$this->pdo->beginTransaction();
+		} else {
+			$this->pdo->exec("SAVEPOINT $savepoint");
+		}
+		try {
+			$record = $insert();
+			if ($savepoint === null) {
+				$this->pdo->commit();
+			} else {
+				$this->pdo->exec("RELEASE SAVEPOINT $savepoint");
+			}
+			return $record;
+		} catch (\Throwable $failure) {
+			if ($this->pdo->inTransaction()) {
+				if ($savepoint === null) {
+					$this->pdo->rollBack();
+				} else {
+					$this->pdo->exec("ROLLBACK TO SAVEPOINT $savepoint");
+					$this->pdo->exec("RELEASE SAVEPOINT $savepoint");
+				}
+			}
+			throw $failure;
+		}
+	}
+
 	public function rows(string $sql, array $values): array
 	{
 		return $this->statement($sql, $values)->fetchAll(PDO::FETCH_ASSOC);

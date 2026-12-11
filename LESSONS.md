@@ -29,3 +29,5 @@
 - El aside solo enlaza metodos bajo cada familia; las guias mantienen su URL y sus anclajes, pero no duplican el menu.
 
 - La cabecera de una familia es un enlace entero: tanto el icono como el nombre abren su pagina con la familia activa. No separar las dos zonas ni anidar enlaces dentro de summary.
+
+- add() primero inserta y luego recarga. Un disparador de pruebas que reasigne la clave demuestra el fallo de recarga: verificar rollback propio y el punto de guardado dentro de una transacción del llamador, tanto en SQLite como en InnoDB. No ampliar la garantía a tablas no transaccionales ni a adaptadores externos.

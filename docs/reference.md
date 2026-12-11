@@ -76,7 +76,8 @@ $partida = Partida::add(['nombre' => 'Afueras']);
 $id = $partida->col('id');
 echo $partida->col('estado'), PHP_EOL; // abierta
 ```
-Los ejemplos continúan a partir de la [conexión de la guía](https://sql.kumbia.app/#primera-consulta). Puedes pasar una clave propia al crear si tu tabla no la genera.
+Los ejemplos continúan a partir de la [conexión de la guía](https://sql.kumbia.app/#primera-consulta). Si la tabla no genera una clave recuperable por el adaptador, pasa la clave primaria como entero o cadena.
+Con `PdoAdapter` y almacenamiento transaccional, `add()` trata la inserción y la recarga como una unidad. Si el PDO ya tiene una transacción abierta, un punto de guardado protege el resto de tu trabajo. En tablas no transaccionales o con adaptadores de terceros, comprueba si la fila quedó guardada antes de repetir un alta fallida.
 
 ## Leer
 `row(8)` busca por la clave primaria del modelo. `row(8, 'idu')` busca por una columna explícita. `row()` toma la primera fila de la consulta. Si no hay coincidencia, devuelve `null`. Sin un orden indicado, se toma primero la clave primaria más baja.
@@ -184,7 +185,7 @@ Usa pdo_sqlite. Admite bases en archivo y en memoria. Filas, tablas, campos e í
 Ambos usan pdo_mysql y una conexión PDO con prefijo mysql:. Filas, tablas, campos, índices y bases probados con MariaDB 10.4.32 en una instancia aislada. MySQL usa el mismo adaptador, pero está pendiente de verificación de extremo a extremo.
 ### Lo siguiente
 PostgreSQL será el próximo motor compatible. Aún no está disponible.
-Para añadir otros motores, implementa la interfaz `Adapter`.
+Para usar otros motores con `Record` y `Query`, implementa `Adapter`. Esta interfaz no cubre operaciones de esquema: `Schema` y `TableSchema` usan el adaptador PDO incluido.
 Los valores van enlazados como parámetros. El adaptador valida y delimita los nombres de tabla y columna.
 Consulta las diferencias en [Tablas y campos](https://sql.kumbia.app/contents/esquema.html) y [Bases de datos](https://sql.kumbia.app/contents/bases.html).
 
@@ -228,7 +229,7 @@ Record::add(array $data): static
 
 **Valor devuelto:** El objeto del modelo, con la clave y los valores que haya aplicado la base.
 
-**Errores y notas:** Lanza InvalidArgumentException si faltan datos o la clave no es válida; PDOException si la base rechaza la inserción.
+**Errores y notas:** Lanza InvalidArgumentException si faltan datos o la clave no es válida, PDOException si la base rechaza la inserción, y LogicException si no encuentra la fila al recargarla. Con PdoAdapter y almacenamiento transaccional, el alta se revierte si falla la obtención de la clave o la recarga. Si ya hay una transacción, add() usa un punto de guardado y no confirma ni deshace el resto. Con adaptadores de terceros o tablas no transaccionales, la fila puede haber quedado guardada: compruébalo antes de reintentar.
 
 **Ejemplo:**
 

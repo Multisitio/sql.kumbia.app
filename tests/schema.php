@@ -99,6 +99,39 @@ rejects(fn () => $schema->addCol('partidas', 'otro', ['type' => 'integer', 'chec
 rejects(fn () => $schema->renTable('partidas', 'partidas/otra'), InvalidArgumentException::class);
 $table->delTable();
 verify($schema->tables() === [], 'Drop table.');
+
+final class AtomicFixture extends Record
+{
+	protected const TABLE = 'round_atomic';
+}
+
+$pdo->exec('CREATE TABLE round_atomic (id INTEGER PRIMARY KEY, title VARCHAR(32) NOT NULL)'
+	. ($mysql ? ' ENGINE=InnoDB' : ''));
+if ($mysql) {
+	$pdo->exec("CREATE TRIGGER round_atomic_key BEFORE INSERT ON round_atomic FOR EACH ROW
+		SET NEW.id = IF(NEW.title = 'renumber', NEW.id + 100, NEW.id)");
+} else {
+	$pdo->exec("CREATE TRIGGER round_atomic_key AFTER INSERT ON round_atomic
+		WHEN NEW.title = 'renumber' BEGIN UPDATE round_atomic SET id = NEW.id + 100 WHERE id = NEW.id; END");
+}
+AtomicFixture::connect($db);
+verify(AtomicFixture::add(['id' => 1, 'title' => 'ok'])->col('id') === 1 && !$pdo->inTransaction(),
+	'An owned transaction commits after a successful reload.');
+rejects(fn () => AtomicFixture::add(['id' => 2, 'title' => 'renumber']), LogicException::class);
+verify(AtomicFixture::row(102) === null && !$pdo->inTransaction(),
+	'An owned transaction rolls back when reload fails.');
+
+$pdo->beginTransaction();
+$pdo->exec("INSERT INTO round_atomic VALUES (3, 'caller')");
+rejects(fn () => AtomicFixture::add(['id' => 4, 'title' => 'renumber']), LogicException::class);
+verify($pdo->inTransaction() && AtomicFixture::row(3) !== null && AtomicFixture::row(104) === null,
+	'A failed reload rolls back only to its savepoint, preserving caller work.');
+verify(AtomicFixture::add(['id' => 5, 'title' => 'ok'])->col('id') === 5 && $pdo->inTransaction(),
+	'Nested success leaves the caller transaction open.');
+$pdo->rollBack();
+verify(AtomicFixture::row(3) === null && AtomicFixture::row(5) === null && AtomicFixture::row(1) !== null,
+	'The caller can still roll back its own work and the successful nested insert.');
+
 if ($mysql) {
 	$pdo->exec('USE information_schema');
 	$schema->delDb('kumbia_fixture');

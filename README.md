@@ -1,7 +1,7 @@
 # KumbiaSQL
 
 A small PHP 8.1+ library for database access and schema operations, independent of KumbiaPHP.
-SQLite and MariaDB/MySQL are supported; PostgreSQL is planned.
+Tested with SQLite (3.39.2) and MariaDB (10.4.32). MySQL shares the MariaDB PDO adapter but has not been verified end to end; PostgreSQL is planned.
 
 - [Documentation](https://sql.kumbia.app/)
 - [Download](https://sql.kumbia.app/kumbiasql.zip)

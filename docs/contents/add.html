@@ -80,7 +80,7 @@
 <h2 id="retorno">Valor devuelto</h2>
 <p>El objeto del modelo, con la clave y los valores que haya aplicado la base.</p>
 <h2 id="notas">Errores y notas</h2>
-<p>Lanza InvalidArgumentException si faltan datos o la clave no es válida; PDOException si la base rechaza la inserción.</p>
+<p>Lanza InvalidArgumentException si faltan datos o la clave no es válida, PDOException si la base rechaza la inserción, y LogicException si no encuentra la fila al recargarla. Con PdoAdapter y almacenamiento transaccional, el alta se revierte si falla la obtención de la clave o la recarga. Si ya hay una transacción, add() usa un punto de guardado y no confirma ni deshace el resto. Con adaptadores de terceros o tablas no transaccionales, la fila puede haber quedado guardada: compruébalo antes de reintentar.</p>
 <h2 id="ejemplo">Ejemplo <span aria-hidden="true">👇</span></h2>
 <p>El ejemplo usa SQLite en memoria; no toca tus datos. Tras ejecutar <code>composer install</code>, guarda la preparación como <code>docs/prueba.php</code>, pega el ejemplo debajo y ejecuta <code>php docs/prueba.php</code>.</p><details><summary>Preparación del ejemplo</summary><code data-language="php">&lt;?php
 

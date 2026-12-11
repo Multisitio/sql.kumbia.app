@@ -87,9 +87,12 @@ abstract class Record
 		$columns = array_map($db->identifier(...), array_keys($data));
 		$parameters = implode(', ', array_fill(0, count($columns), '?'));
 		$table = $db->identifier(static::TABLE);
-		$db->execute("INSERT INTO $table (" . implode(', ', $columns) . ") VALUES ($parameters)", array_values($data));
-		$key = $data[static::KEY] ?? $db->generatedKey();
-		return static::builder($db)->row($key) ?? throw new LogicException('Could not reload the inserted record.');
+		$insert = static function () use ($db, $table, $columns, $parameters, $data): static {
+			$db->execute("INSERT INTO $table (" . implode(', ', $columns) . ") VALUES ($parameters)", array_values($data));
+			$key = $data[static::KEY] ?? $db->generatedKey();
+			return static::builder($db)->row($key) ?? throw new LogicException('Could not reload the inserted record.');
+		};
+		return $db instanceof PdoAdapter ? $db->insertAndReload($insert) : $insert();
 	}
 
 	final public function col(string $column): mixed
