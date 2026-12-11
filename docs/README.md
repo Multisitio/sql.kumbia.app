@@ -11,7 +11,7 @@ Las pruebas de Record y Schema usan SQLite en memoria con `composer test`. Para 
 Para preparar la descarga desde un commit limpio:
 
 ```sh
-git archive --format=zip --prefix=kumbiasql/ -o kumbiasql.zip HEAD -- README.md LICENSE composer.json src tests docs/README.md docs/example.php docs/example-schema.php
+git -c core.autocrlf=false archive --format=zip --prefix=kumbiasql/ -o kumbiasql.zip HEAD -- README.md LICENSE composer.json src tests docs/README.md docs/example.php docs/example-schema.php
 ```
 
 Descomprime el ZIP en una carpeta nueva, ejecuta `composer validate --strict`, `composer install`, `composer test` y los dos ejemplos. Publica el ZIP solo si su contenido coincide con el commit revisado.
