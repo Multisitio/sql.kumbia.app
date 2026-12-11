@@ -3,7 +3,11 @@
 	"description": "Active Record for PHP with interchangeable database adapters",
 	"type": "library",
 	"license": "WTFPL",
-	"require": {"php": ">=8.1"},
+	"require": {"php": ">=8.1", "ext-pdo": "*"},
+	"suggest": {
+		"ext-pdo_sqlite": "Use the bundled PDO adapter with SQLite.",
+		"ext-pdo_mysql": "Use the bundled PDO adapter with MariaDB/MySQL."
+	},
 	"autoload": {"psr-4": {"KumbiaSQL\\": "src/"}},
 	"scripts": {"test": ["php tests/record.php", "php tests/schema.php"]}
 }

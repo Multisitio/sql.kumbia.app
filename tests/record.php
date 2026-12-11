@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use KumbiaSQL\Adapter;
 use KumbiaSQL\PdoAdapter;
 use KumbiaSQL\Record;
 
@@ -73,3 +74,19 @@ try {
 } catch (LogicException $e) {
 	check(true, 'Missing model connection fails explicitly.');
 }
+
+$extension = new class($db) implements Adapter {
+	public function __construct(private Adapter $delegate) {}
+	public function identifier(string $name): string {return $this->delegate->identifier($name);}
+	public function limit(string $sql, int $count, int $offset): string {return $this->delegate->limit($sql, $count, $offset);}
+	public function rows(string $sql, array $values): array {return $this->delegate->rows($sql, $values);}
+	public function execute(string $sql, array $values): int {return $this->delegate->execute($sql, $values);}
+	public function generatedKey(): string {return $this->delegate->generatedKey();}
+};
+
+Partida::connect($extension);
+$trial = Partida::add(['nombre' => 'Adaptador de prueba']);
+check(Partida::where('id', $trial->col('id'))->limit(1)->row()?->col('nombre') === 'Adaptador de prueba',
+	'Record and Query accept an Adapter implementation that is not PdoAdapter.');
+$trial->upd(['estado' => 'cerrada']);
+check($trial->col('estado') === 'cerrada' && $trial->del(), 'The user adapter can update and delete its record.');
