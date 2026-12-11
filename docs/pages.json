@@ -7,7 +7,7 @@
   [
     "create",
     "Crear",
-    "<h1><span aria-hidden=\"true\">👉</span> Crear</h1>\n<p><code id=\"api-add\">Partida::add($datos)</code> inserta una fila y devuelve el registro cargado, con su clave y los valores por defecto de la base.</p>\n%%create%%\n<p>Los ejemplos continúan a partir de la <a href=\"/#primera-consulta\">conexión de la guía</a>. Si la tabla no genera una clave recuperable por el adaptador, pasa la clave primaria como entero o cadena.</p>\n<p>Con <code>PdoAdapter</code> y almacenamiento transaccional, <code>add()</code> trata la inserción y la recarga como una unidad. Si el PDO ya tiene una transacción abierta, un punto de guardado protege el resto de tu trabajo. En tablas no transaccionales o con adaptadores de terceros, comprueba si la fila quedó guardada antes de repetir un alta fallida.</p>"
+    "<h1><span aria-hidden=\"true\">👉</span> Crear</h1>\n<p><code id=\"api-add\">Partida::add($datos)</code> inserta una fila y devuelve el registro cargado, con su clave y los valores por defecto de la base.</p>\n%%create%%\n<p>Los ejemplos continúan a partir de la <a href=\"/#primera-consulta\">conexión de la guía</a>. Si la tabla no genera una clave recuperable por el adaptador, pasa la clave primaria como entero o cadena.</p>\n<p>Con <code>PdoAdapter</code> y almacenamiento transaccional, <code>add()</code> trata la inserción y la recarga como una unidad. Usa el autocommit normal y abre tus transacciones con <code>PDO::beginTransaction()</code>; un punto de guardado protege el resto de tu trabajo. Si se pierde la conexión al confirmar, comprueba si la fila quedó guardada antes de reintentar. Esto también es necesario con adaptadores de terceros, tablas no transaccionales o autocommit desactivado.</p>"
   ],
   [
     "read",

@@ -62,6 +62,9 @@ final class PdoAdapter implements Adapter
 	{
 		$savepoint = $this->pdo->inTransaction() ? 'ksql_' . bin2hex(random_bytes(8)) : null;
 		if ($savepoint === null) {
+			if ($this->driver === 'mysql' && !$this->pdo->getAttribute(PDO::ATTR_AUTOCOMMIT)) {
+				throw new \LogicException('Enable PDO autocommit or explicitly start the caller transaction.');
+			}
 			$this->pdo->beginTransaction();
 		} else {
 			$this->pdo->exec("SAVEPOINT $savepoint");
@@ -75,13 +78,17 @@ final class PdoAdapter implements Adapter
 			}
 			return $record;
 		} catch (\Throwable $failure) {
-			if ($this->pdo->inTransaction()) {
-				if ($savepoint === null) {
-					$this->pdo->rollBack();
-				} else {
-					$this->pdo->exec("ROLLBACK TO SAVEPOINT $savepoint");
-					$this->pdo->exec("RELEASE SAVEPOINT $savepoint");
+			try {
+				if ($this->pdo->inTransaction()) {
+					if ($savepoint === null) {
+						$this->pdo->rollBack();
+					} else {
+						$this->pdo->exec("ROLLBACK TO SAVEPOINT $savepoint");
+						$this->pdo->exec("RELEASE SAVEPOINT $savepoint");
+					}
 				}
+			} catch (\Throwable) {
+				// Cleanup must not hide the failure that triggered it.
 			}
 			throw $failure;
 		}

@@ -77,7 +77,7 @@ $id = $partida->col('id');
 echo $partida->col('estado'), PHP_EOL; // abierta
 ```
 Los ejemplos continúan a partir de la [conexión de la guía](https://sql.kumbia.app/#primera-consulta). Si la tabla no genera una clave recuperable por el adaptador, pasa la clave primaria como entero o cadena.
-Con `PdoAdapter` y almacenamiento transaccional, `add()` trata la inserción y la recarga como una unidad. Si el PDO ya tiene una transacción abierta, un punto de guardado protege el resto de tu trabajo. En tablas no transaccionales o con adaptadores de terceros, comprueba si la fila quedó guardada antes de repetir un alta fallida.
+Con `PdoAdapter` y almacenamiento transaccional, `add()` trata la inserción y la recarga como una unidad. Usa el autocommit normal y abre tus transacciones con `PDO::beginTransaction()`; un punto de guardado protege el resto de tu trabajo. Si se pierde la conexión al confirmar, comprueba si la fila quedó guardada antes de reintentar. Esto también es necesario con adaptadores de terceros, tablas no transaccionales o autocommit desactivado.
 
 ## Leer
 `row(8)` busca por la clave primaria del modelo. `row(8, 'idu')` busca por una columna explícita. `row()` toma la primera fila de la consulta. Si no hay coincidencia, devuelve `null`. Sin un orden indicado, se toma primero la clave primaria más baja.
@@ -229,7 +229,7 @@ Record::add(array $data): static
 
 **Valor devuelto:** El objeto del modelo, con la clave y los valores que haya aplicado la base.
 
-**Errores y notas:** Lanza InvalidArgumentException si faltan datos o la clave no es válida, PDOException si la base rechaza la inserción, y LogicException si no encuentra la fila al recargarla. Con PdoAdapter y almacenamiento transaccional, el alta se revierte si falla la obtención de la clave o la recarga. Si ya hay una transacción, add() usa un punto de guardado y no confirma ni deshace el resto. Con adaptadores de terceros o tablas no transaccionales, la fila puede haber quedado guardada: compruébalo antes de reintentar.
+**Errores y notas:** Lanza InvalidArgumentException si faltan datos o la clave no es válida, PDOException si la base rechaza la inserción, y LogicException si no encuentra la fila al recargarla. Con PdoAdapter y almacenamiento transaccional, el alta se revierte si falla la obtención de la clave o la recarga. Usa el autocommit normal y abre tus transacciones con PDO::beginTransaction(); add() usa un punto de guardado y no confirma ni deshace el resto. Si se pierde la conexión al confirmar, no des por hecho que la fila se deshizo. Con adaptadores de terceros, modo autocommit desactivado o tablas no transaccionales, esta garantía no se aplica: comprueba el estado antes de reintentar.
 
 **Ejemplo:**
 

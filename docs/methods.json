@@ -18,7 +18,7 @@
       "data": "Mapa no vacío de columnas y valores. Si aportas la clave primaria, debe ser un entero o una cadena."
     },
     "returns": "El objeto del modelo, con la clave y los valores que haya aplicado la base.",
-    "notes": "Lanza InvalidArgumentException si faltan datos o la clave no es válida, PDOException si la base rechaza la inserción, y LogicException si no encuentra la fila al recargarla. Con PdoAdapter y almacenamiento transaccional, el alta se revierte si falla la obtención de la clave o la recarga. Si ya hay una transacción, add() usa un punto de guardado y no confirma ni deshace el resto. Con adaptadores de terceros o tablas no transaccionales, la fila puede haber quedado guardada: compruébalo antes de reintentar.",
+    "notes": "Lanza InvalidArgumentException si faltan datos o la clave no es válida, PDOException si la base rechaza la inserción, y LogicException si no encuentra la fila al recargarla. Con PdoAdapter y almacenamiento transaccional, el alta se revierte si falla la obtención de la clave o la recarga. Usa el autocommit normal y abre tus transacciones con PDO::beginTransaction(); add() usa un punto de guardado y no confirma ni deshace el resto. Si se pierde la conexión al confirmar, no des por hecho que la fila se deshizo. Con adaptadores de terceros, modo autocommit desactivado o tablas no transaccionales, esta garantía no se aplica: comprueba el estado antes de reintentar.",
     "example": "$partida = Partida::add(['nombre' => 'Refugio']);",
     "see": [
       "row",

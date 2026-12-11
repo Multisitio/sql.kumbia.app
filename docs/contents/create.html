@@ -75,7 +75,7 @@
 <span data-token="keyword">echo</span> <span data-token="name">$partida</span>-&gt;<span data-token="name">col</span>(<span data-token="string">'estado'</span>), <span data-token="name">PHP_EOL</span>; // abierta
 </code>
 <p>Los ejemplos continúan a partir de la <a href="/#primera-consulta">conexión de la guía</a>. Si la tabla no genera una clave recuperable por el adaptador, pasa la clave primaria como entero o cadena.</p>
-<p>Con <code>PdoAdapter</code> y almacenamiento transaccional, <code>add()</code> trata la inserción y la recarga como una unidad. Si el PDO ya tiene una transacción abierta, un punto de guardado protege el resto de tu trabajo. En tablas no transaccionales o con adaptadores de terceros, comprueba si la fila quedó guardada antes de repetir un alta fallida.</p>
+<p>Con <code>PdoAdapter</code> y almacenamiento transaccional, <code>add()</code> trata la inserción y la recarga como una unidad. Usa el autocommit normal y abre tus transacciones con <code>PDO::beginTransaction()</code>; un punto de guardado protege el resto de tu trabajo. Si se pierde la conexión al confirmar, comprueba si la fila quedó guardada antes de reintentar. Esto también es necesario con adaptadores de terceros, tablas no transaccionales o autocommit desactivado.</p>
 			</section>
 		</section>
 	</main>
